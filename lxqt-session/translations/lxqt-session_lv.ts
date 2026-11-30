@@ -19,13 +19,13 @@
     <message>
         <location filename="../src/main.cpp" line="62"/>
         <source>Configuration file path.</source>
-        <translation>Konfigurācijas faila ceļš.</translation>
+        <translation>Konfigurācijas datnes ceļš.</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="62"/>
         <location filename="../src/main.cpp" line="63"/>
         <source>file</source>
-        <translation>fails</translation>
+        <translation>datne</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="63"/>

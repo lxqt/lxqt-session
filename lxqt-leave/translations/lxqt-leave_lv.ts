@@ -36,7 +36,7 @@
     <message>
         <location filename="../leavedialog.cpp" line="76"/>
         <source>Lock screen</source>
-        <translation>Bloķēt ekrānu</translation>
+        <translation>Slēgt ekrānu</translation>
     </message>
     <message>
         <location filename="../leavedialog.cpp" line="84"/>
@@ -59,7 +59,7 @@
     <message>
         <location filename="../main.cpp" line="62"/>
         <source>Lockscreen.</source>
-        <translation>Bloķēt ekrānu.</translation>
+        <translation>Slēgt ekrānu.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="65"/>
