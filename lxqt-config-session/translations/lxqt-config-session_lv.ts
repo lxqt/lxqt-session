@@ -31,7 +31,7 @@
     <message>
         <location filename="../autostartedit.ui" line="47"/>
         <source>Wait for system tray</source>
-        <translation>Gaidīt sistēmas tekni</translation>
+        <translation>Gaidīt sistēmas ikonu joslu</translation>
     </message>
     <message>
         <location filename="../autostartedit.cpp" line="67"/>
@@ -110,7 +110,7 @@
         <location filename="../autostartpage.cpp" line="156"/>
         <location filename="../autostartpage.cpp" line="197"/>
         <source>File &apos;%1&apos; already exists!</source>
-        <translation>Fails „%1” jau pastāv!</translation>
+        <translation>Datne „%1” jau pastāv!</translation>
     </message>
 </context>
 <context>
@@ -148,7 +148,7 @@
     <message>
         <location filename="../basicsettings.ui" line="94"/>
         <source>Lock screen before suspending/hibernating</source>
-        <translation>Pirms iesnaudināšanas/hibernēšanas bloķēt ekrānu</translation>
+        <translation>Pirms iesnaudināšanas/hibernēšanas slēgt ekrānu</translation>
     </message>
     <message>
         <location filename="../basicsettings.ui" line="101"/>
@@ -250,7 +250,7 @@
     <message>
         <location filename="../userlocationspage.cpp" line="116"/>
         <source>Locations for Personal Files</source>
-        <translation>Personisko failu atrašanās vietas</translation>
+        <translation>Personisko datņu atrašanās vietas</translation>
     </message>
     <message>
         <location filename="../userlocationspage.cpp" line="184"/>
@@ -313,12 +313,12 @@
     <message>
         <location filename="../userlocationspage.cpp" line="73"/>
         <source>Contains all the files which you see on your desktop</source>
-        <translation>Satur visus failus, ko redzat uz darbvirsmas</translation>
+        <translation>Satur visas datnes, ko redzat uz darbvirsmas</translation>
     </message>
     <message>
         <location filename="../userlocationspage.cpp" line="74"/>
         <source>Default folder to save your downloaded files</source>
-        <translation>Noklusējuma mape lejupielādēto failu saglabāšanai</translation>
+        <translation>Noklusējuma mape lejupielādēto datņu saglabāšanai</translation>
     </message>
     <message>
         <location filename="../userlocationspage.cpp" line="75"/>
@@ -328,7 +328,7 @@
     <message>
         <location filename="../userlocationspage.cpp" line="76"/>
         <source>Default folder to publicly share your files</source>
-        <translation>Noklusējuma mape failu publiskai koplietošanai</translation>
+        <translation>Noklusējuma mape datņu publiskai koplietošanai</translation>
     </message>
     <message>
         <location filename="../userlocationspage.cpp" line="77"/>
@@ -372,7 +372,7 @@
     <message>
         <location filename="../waylandsettings.ui" line="59"/>
         <source>Screenlock command</source>
-        <translation>Ekrāna bloķēšanas komanda</translation>
+        <translation>Ekrāna slēgšanas komanda</translation>
     </message>
     <message>
         <location filename="../waylandsettings.ui" line="71"/>
@@ -387,7 +387,7 @@
     <message>
         <location filename="../waylandsettings.cpp" line="98"/>
         <source>Select a Screenlocker for Wayland</source>
-        <translation>Izvēlieties Wayland ekrāna bloķētāju</translation>
+        <translation>Izvēlieties Wayland ekrāna slēdzēju</translation>
     </message>
 </context>
 <context>
@@ -411,7 +411,7 @@
     <message>
         <location filename="../x11settings.ui" line="58"/>
         <source>Use custom screen lock command</source>
-        <translation>Izmantot pielāgotu ekrāna bloķēšanas komandu</translation>
+        <translation>Izmantot pielāgotu ekrāna slēgšanas komandu</translation>
     </message>
     <message>
         <location filename="../x11settings.ui" line="93"/>
@@ -436,7 +436,7 @@
     <message>
         <location filename="../x11settings.cpp" line="129"/>
         <source>Select a screenlocker</source>
-        <translation>Izvēlieties ekrāna bloķētāju</translation>
+        <translation>Izvēlieties ekrāna slēdzēju</translation>
     </message>
 </context>
 </TS>
