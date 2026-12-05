@@ -52,6 +52,7 @@ public slots:
 private:
     LXQt::Settings* m_settings;
     Ui::X11Settings* ui;
+    double m_origScaleFactor;
 
 private slots:
     void findWmButton_clicked();
