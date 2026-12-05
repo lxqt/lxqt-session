@@ -47,6 +47,8 @@ X11Settings::X11Settings(LXQt::Settings *settings, QWidget *parent) :
     connect(ui->findWmButton, &QPushButton::clicked, this, &X11Settings::findWmButton_clicked);
     connect(ui->findX11LockCommandButton, &QPushButton::clicked, this, &X11Settings::findX11LockCommandButton_clicked);
     restoreSettings();
+
+    m_origScaleFactor = ui->scaleSpinBox->value();
 }
 
 X11Settings::~X11Settings()
@@ -104,8 +106,7 @@ void X11Settings::save()
 
     bool scaleChanged = false;
     m_settings->beginGroup(QL1S("Environment"));
-    if (scaleFactor != m_settings->value(QtScaleKey, 1.0).toDouble()
-        || scaleFactor != m_settings->value(GdkScaleKey, 1.0).toDouble())
+    if (scaleFactor != m_origScaleFactor)
     {
         m_settings->setValue(QtScaleKey, scaleFactor);
         m_settings->setValue(GdkScaleKey, scaleFactor);
