@@ -23,11 +23,11 @@ set(QTXDG_MINIMUM_VERSION "4.5.0")
 set(QT_MINIMUM_VERSION "6.10.0")
 set(SHELLQT_MINIMUM_VERSION "6.6.0")
 
+find_package(lxqt ${LXQT_MINIMUM_VERSION} REQUIRED)
 find_package(Qt6DBus ${QT_MINIMUM_VERSION} REQUIRED)
 find_package(Qt6LinguistTools ${QT_MINIMUM_VERSION} REQUIRED)
 find_package(Qt6Widgets ${QT_MINIMUM_VERSION} REQUIRED)
 find_package(KF6WindowSystem ${KF6_MINIMUM_VERSION} REQUIRED)
-find_package(lxqt ${LXQT_MINIMUM_VERSION} REQUIRED)
 find_package(qtxdg-tools ${QTXDG_MINIMUM_VERSION} REQUIRED)
 find_package(X11 REQUIRED)
 find_package(LayerShellQt ${SHELLQT_MINIMUM_VERSION} REQUIRED)
@@ -55,18 +55,12 @@ add_definitions(
     "-DLXQT_SESSION_VERSION=\"${LXQT_SESSION_VERSION}\""
 )
 
-include(LXQtPreventInSourceBuilds)
-include(LXQtCompilerSettings NO_POLICY_SCOPE)
-
 # Translations **********************************
 include(LXQtTranslate)
 
 add_subdirectory(lxqt-session)
 add_subdirectory(lxqt-config-session)
 add_subdirectory(lxqt-leave)
-
-# merged from lxqt-common
-include(LXQtConfigVars)
 
 # startlxqt script
 set(PREDEF_XDG_DATA_DIRS "$XDG_DATA_HOME")
