@@ -41,8 +41,6 @@ X11Settings::X11Settings(LXQt::Settings *settings, QWidget *parent) :
     ui(new Ui::X11Settings)
 {
     ui->setupUi(this);
-    if (QGuiApplication::platformName() == QL1S("wayland"))
-        ui->scaleBox->setEnabled(false); // scaling is done by the Wayland compositor
 
     connect(ui->findWmButton, &QPushButton::clicked, this, &X11Settings::findWmButton_clicked);
     connect(ui->findX11LockCommandButton, &QPushButton::clicked, this, &X11Settings::findX11LockCommandButton_clicked);
