@@ -1,0 +1,9 @@
+[Unit]
+Description=LXQt Session
+Documentation=man:startlxqt(1) man:startlxqtwayland(1)
+Requires=lxqt-session.service
+Wants=graphical-session.target graphical-session-pre.target
+BindsTo=lxqt-session.service
+PartOf=graphical-session.target
+Before=graphical-session.target
+After=graphical-session-pre.target

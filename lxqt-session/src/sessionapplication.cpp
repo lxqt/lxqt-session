@@ -35,6 +35,10 @@
 // XKB, this should be disabled in Wayland?
 #include <X11/XKBlib.h>
 
+#ifdef HAVE_SYSTEMD
+#include <systemd/sd-daemon.h>
+#endif
+
 SessionApplication::SessionApplication(int& argc, char** argv) :
     LXQt::Application(argc, argv),
     lockScreenManager(new LockScreenManager(this))
@@ -54,6 +58,9 @@ SessionApplication::SessionApplication(int& argc, char** argv) :
 
 SessionApplication::~SessionApplication()
 {
+#ifdef HAVE_SYSTEMD
+    sd_notify(0, "STOPPING=1");
+#endif
     delete modman;
 }
 
@@ -66,13 +73,23 @@ int SessionApplication::exec()
 
 void SessionApplication::setWindowManager(const QString& windowManager)
 {
-    modman->setWindowManager(windowManager);
+    // Inherit CLI options forwarded by the SystemdBoot coordinator
+    const QString wm = windowManager.isEmpty()
+        ? qEnvironmentVariable("LXQT_SESSION_WM")
+        : windowManager;
+    modman->setWindowManager(wm);
 }
 
 void SessionApplication::setConfigName(const QString& configName)
 {
-    if(configName.isEmpty())
-      this->configName = QSL("session");
+    // Inherit CLI options forwarded by the SystemdBoot coordinator
+    if (!configName.isEmpty()) {
+        this->configName = configName;
+    } else if (qEnvironmentVariableIsSet("LXQT_SESSION_CONFIG")) {
+        this->configName = qEnvironmentVariable("LXQT_SESSION_CONFIG");
+    } else {
+        this->configName = QSL("session");
+    }
 
     // tell the world which config file we're using.
     qputenv("LXQT_SESSION_CONFIG", this->configName.toLocal8Bit());
@@ -139,6 +156,10 @@ bool SessionApplication::startup()
 
     // launch module manager and autostart apps
     modman->startup(settings);
+
+#ifdef HAVE_SYSTEMD
+    sd_notify(0, "READY=1");
+#endif
 
     return true;
 }
