@@ -32,6 +32,10 @@ set(lxqt-session_SRCS
 if (WITH_LIBUDEV)
     list(APPEND lxqt-session_SRCS src/UdevNotifier.cpp)
 endif()
+if (WITH_SYSTEMD)
+    list(APPEND lxqt-session_SRCS src/systemdboot.cpp src/systemdboot.h)
+    add_definitions(-DWITH_SYSTEMD_BOOT)
+endif()
 
 set(lxqt-session_UI
     src/wmselectdialog.ui
@@ -82,6 +86,12 @@ endif()
 
 if (WITH_LIBUDEV)
     target_link_libraries(lxqt-session ${UDEV_LIBS})
+endif()
+
+if (WITH_SYSTEMD AND LIBSYSTEMD_FOUND)
+    target_compile_definitions(lxqt-session PRIVATE HAVE_SYSTEMD)
+    target_include_directories(lxqt-session PRIVATE ${LIBSYSTEMD_INCLUDE_DIRS})
+    target_link_libraries(lxqt-session ${LIBSYSTEMD_LIBRARIES})
 endif()
 
 INSTALL(TARGETS
