@@ -30,6 +30,7 @@
 #include <QDBusObjectPath>
 #include <QObject>
 #include <QString>
+#include <QStringList>
 #include <QVariantMap>
 
 class SystemdBoot : public QObject
@@ -60,6 +61,7 @@ private slots:
 private:
     Options m_options;
     QDBusConnection m_bus{QDBusConnection::sessionBus()};
+    QStringList m_exportedKeys;
     bool m_starting = false;
     bool m_stopped = false;
 };

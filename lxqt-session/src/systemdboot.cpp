@@ -34,6 +34,7 @@
 #include <QDBusVariant>
 #include <QEventLoop>
 #include <QProcessEnvironment>
+#include <QSet>
 #include <QTimer>
 #include <QDebug>
 
@@ -49,17 +50,43 @@ constexpr int ShutdownFailsafeTimeoutMs = 25000;
 // ("deactivating" state, e.g. during fast autologin re-entry) to complete.
 constexpr int PreviousSessionWaitTimeoutMs = 5000;
 
-// Variables exported to systemd --user before starting the session target.
-// Intentionally excludes XDG_RUNTIME_DIR, as systemd --user already manages
-// its own runtime directory.
-QStringList exportEnvironmentKeys()
+// Internal systemd, D-Bus, and shell variables that must not be exported
+// into the global systemd --user environment block.
+const QSet<QString> &excludedEnvironmentKeys()
 {
-    return {
-        QSL("DISPLAY"),
-        QSL("XAUTHORITY"),
-        QSL("WAYLAND_DISPLAY"),
+    static const QSet<QString> keys = {
+        QSL("XDG_RUNTIME_DIR"),
+        QSL("NOTIFY_SOCKET"),
+        QSL("MANAGERPID"),
+        QSL("INVOCATION_ID"),
+        QSL("JOURNAL_STREAM"),
+        QSL("LISTEN_PID"),
+        QSL("LISTEN_FDS"),
+        QSL("LISTEN_FDNAMES"),
+        QSL("DBUS_SESSION_BUS_ADDRESS"),
+        QSL("DBUS_STARTER_ADDRESS"),
+        QSL("DBUS_STARTER_BUS_TYPE"),
+        QSL("LXQT_SESSION_SYSTEMD_MANAGED"),
+        QSL("SHLVL"),
+        QSL("PWD"),
+        QSL("OLDPWD"),
+        QSL("_")
+    };
+    return keys;
+}
+
+// Base user/locale variables that should remain set in systemd --user after
+// logout so long-lived background services (e.g. PipeWire, tmux) keep working.
+bool isPersistentUserVariable(const QString &key)
+{
+    static const QSet<QString> persistentKeys = {
+        QSL("HOME"),
+        QSL("USER"),
+        QSL("LOGNAME"),
+        QSL("SHELL"),
         QSL("PATH"),
         QSL("LANG"),
+        QSL("LANGUAGE"),
         QSL("LC_ALL"),
         QSL("LC_CTYPE"),
         QSL("LC_MESSAGES"),
@@ -67,64 +94,14 @@ QStringList exportEnvironmentKeys()
         QSL("LC_MONETARY"),
         QSL("LC_NUMERIC"),
         QSL("LC_TIME"),
-        QSL("SSH_AUTH_SOCK"),
-        QSL("XDG_CURRENT_DESKTOP"),
-        QSL("XDG_SESSION_TYPE"),
-        QSL("XDG_SESSION_DESKTOP"),
-        QSL("XDG_SESSION_ID"),
-        QSL("XDG_SEAT"),
-        QSL("XDG_VTNR"),
         QSL("XDG_DATA_DIRS"),
         QSL("XDG_CONFIG_DIRS"),
         QSL("XDG_DATA_HOME"),
         QSL("XDG_CONFIG_HOME"),
         QSL("XDG_CACHE_HOME"),
-        QSL("XDG_MENU_PREFIX"),
-        QSL("QT_PLATFORM_PLUGIN"),
-        QSL("QT_QPA_PLATFORM"),
-        QSL("QT_QPA_PLATFORMTHEME"),
-        QSL("QT_AUTO_SCREEN_SCALE_FACTOR"),
-        QSL("QT_ACCESSIBILITY"),
-        QSL("QT_EXCLUDE_GENERIC_BEARER"),
-        QSL("QT_QUICK_CONTROLS_STYLE"),
-        QSL("SAL_USE_VCLPLUGIN"),
-        QSL("XCURSOR_THEME"),
-        QSL("XCURSOR_SIZE"),
-        QSL("LXQT_SESSION_CONFIG"),
-        QSL("LXQT_SESSION_WM")
+        QSL("XDG_STATE_HOME")
     };
-}
-
-// Subset of session-specific variables unset on logout.
-// Base XDG paths, PATH, and locale variables are preserved so long-lived
-// background user services (e.g., PipeWire, tmux) keep working.
-QStringList sessionOnlyEnvironmentKeys()
-{
-    return {
-        QSL("DISPLAY"),
-        QSL("XAUTHORITY"),
-        QSL("WAYLAND_DISPLAY"),
-        QSL("SSH_AUTH_SOCK"),
-        QSL("XDG_CURRENT_DESKTOP"),
-        QSL("XDG_SESSION_TYPE"),
-        QSL("XDG_SESSION_DESKTOP"),
-        QSL("XDG_SESSION_ID"),
-        QSL("XDG_SEAT"),
-        QSL("XDG_VTNR"),
-        QSL("XDG_MENU_PREFIX"),
-        QSL("QT_PLATFORM_PLUGIN"),
-        QSL("QT_QPA_PLATFORM"),
-        QSL("QT_QPA_PLATFORMTHEME"),
-        QSL("QT_AUTO_SCREEN_SCALE_FACTOR"),
-        QSL("QT_ACCESSIBILITY"),
-        QSL("QT_EXCLUDE_GENERIC_BEARER"),
-        QSL("QT_QUICK_CONTROLS_STYLE"),
-        QSL("SAL_USE_VCLPLUGIN"),
-        QSL("XCURSOR_THEME"),
-        QSL("XCURSOR_SIZE"),
-        QSL("LXQT_SESSION_CONFIG"),
-        QSL("LXQT_SESSION_WM")
-    };
+    return persistentKeys.contains(key);
 }
 
 // Queries systemd over D-Bus for the unit's ActiveState (e.g. "active",
@@ -252,34 +229,42 @@ bool SystemdBoot::start()
     // the target so activated services inherit the display and desktop context.
     QStringList envList;
     QStringList unsetList;
+    m_exportedKeys.clear();
+
     const QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
-    for (const QString &key : exportEnvironmentKeys()) {
-        if (key == QSL("LXQT_SESSION_CONFIG")) {
-            const QString val = m_options.hasConfig ? m_options.configName : env.value(key);
-            if (!val.isEmpty()) {
-                envList << QSL("LXQT_SESSION_CONFIG=%1").arg(val);
-            } else {
-                // Always unset if not specified in CLI or current env to avoid
-                // leaking stale config names from a previously crashed session.
-                unsetList << QSL("LXQT_SESSION_CONFIG");
-            }
+    const QSet<QString> &excluded = excludedEnvironmentKeys();
+    for (const QString &key : env.keys()) {
+        if (excluded.contains(key)
+            || key == QSL("LXQT_SESSION_CONFIG")
+            || key == QSL("LXQT_SESSION_WM")) {
             continue;
         }
-        if (key == QSL("LXQT_SESSION_WM")) {
-            const QString val = m_options.hasWindowManager ? m_options.windowManager : env.value(key);
-            if (!val.isEmpty()) {
-                envList << QSL("LXQT_SESSION_WM=%1").arg(val);
-            } else {
-                // Always unset if not specified in CLI or current env to avoid
-                // leaking stale window manager overrides from a previously crashed session.
-                unsetList << QSL("LXQT_SESSION_WM");
-            }
-            continue;
-        }
-        if (env.contains(key)) {
-            envList << QSL("%1=%2").arg(key, env.value(key));
+        envList << QSL("%1=%2").arg(key, env.value(key));
+        if (!isPersistentUserVariable(key)) {
+            m_exportedKeys << key;
         }
     }
+
+    const QString configVal = m_options.hasConfig ? m_options.configName : env.value(QSL("LXQT_SESSION_CONFIG"));
+    if (!configVal.isEmpty()) {
+        envList << QSL("LXQT_SESSION_CONFIG=%1").arg(configVal);
+        m_exportedKeys << QSL("LXQT_SESSION_CONFIG");
+    } else {
+        // Always unset if not specified in CLI or current env to avoid
+        // leaking stale config names from a previously crashed session.
+        unsetList << QSL("LXQT_SESSION_CONFIG");
+    }
+
+    const QString wmVal = m_options.hasWindowManager ? m_options.windowManager : env.value(QSL("LXQT_SESSION_WM"));
+    if (!wmVal.isEmpty()) {
+        envList << QSL("LXQT_SESSION_WM=%1").arg(wmVal);
+        m_exportedKeys << QSL("LXQT_SESSION_WM");
+    } else {
+        // Always unset if not specified in CLI or current env to avoid
+        // leaking stale window manager overrides from a previously crashed session.
+        unsetList << QSL("LXQT_SESSION_WM");
+    }
+
     if (!unsetList.isEmpty()) {
         systemd.call(QSL("UnsetEnvironment"), unsetList);
     }
@@ -327,7 +312,9 @@ void SystemdBoot::stop(bool scheduleQuit)
         systemd.setTimeout(1000);
         systemd.call(QSL("StopUnit"), m_options.targetUnit, QSL("replace"));
         systemd.call(QSL("StopUnit"), QSL("graphical-session.target"), QSL("replace"));
-        systemd.call(QSL("UnsetEnvironment"), sessionOnlyEnvironmentKeys());
+        if (!m_exportedKeys.isEmpty()) {
+            systemd.call(QSL("UnsetEnvironment"), m_exportedKeys);
+        }
         systemd.call(QDBus::NoBlock, QSL("Unsubscribe"));
     }
 
@@ -411,7 +398,7 @@ void SystemdBoot::onUnitRemoved(const QString &unit, const QDBusObjectPath &/*pa
                 m_bus
             );
             systemd.setTimeout(2000);
-        const QString state = getUnitActiveState(m_bus, systemd, m_options.targetUnit);
+            const QString state = getUnitActiveState(m_bus, systemd, m_options.targetUnit);
             if (state != QSL("active") && state != QSL("activating")) {
                 stop(false);
                 QCoreApplication::quit();
