@@ -1,0 +1,14 @@
+[Unit]
+Description=LXQt Session Manager
+Documentation=man:lxqt-session(1)
+PartOf=graphical-session.target lxqt-session.target
+Before=lxqt-session.target graphical-session.target
+After=graphical-session-pre.target
+
+[Service]
+Type=@SYSTEMD_SERVICE_TYPE@
+Environment=LXQT_SESSION_SYSTEMD_MANAGED=1
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/lxqt-session
+Slice=session.slice
+TimeoutStopSec=10s
+Restart=no

@@ -15,6 +15,7 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 option(UPDATE_TRANSLATIONS "Update source translation translations/*.ts files" OFF)
 option(WITH_LIBUDEV "Build with libudev support" ON)
+option(WITH_SYSTEMD "Build with systemd user session support" ON)
 
 # Minimum Versions
 set(KF6_MINIMUM_VERSION "6.0.0")
@@ -41,6 +42,16 @@ if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
         if (PROCPS_VERSION VERSION_GREATER_EQUAL 4.0.5)
             add_definitions("-DUSING_LIBPROC2_1")
         endif()
+    endif()
+endif()
+
+if (WITH_SYSTEMD)
+    pkg_check_modules(SYSTEMD systemd)
+    pkg_check_modules(LIBSYSTEMD libsystemd)
+    if (LIBSYSTEMD_FOUND)
+        set(SYSTEMD_SERVICE_TYPE "notify")
+    else()
+        set(SYSTEMD_SERVICE_TYPE "simple")
     endif()
 endif()
 
@@ -94,3 +105,24 @@ add_subdirectory(autostart)
 # xsession *.desktop file for display managers
 add_subdirectory(xsession)
 
+if (WITH_SYSTEMD)
+    if (NOT DEFINED SYSTEMD_USER_UNIT_DIR)
+        if (SYSTEMD_FOUND)
+            pkg_get_variable(SYSTEMD_USER_UNIT_DIR systemd systemduserunitdir)
+        endif()
+        if (NOT SYSTEMD_USER_UNIT_DIR)
+            set(SYSTEMD_USER_UNIT_DIR "${CMAKE_INSTALL_PREFIX}/lib/systemd/user")
+        endif()
+    endif()
+    configure_file(
+        "${CMAKE_CURRENT_SOURCE_DIR}/systemd/lxqt-session.service.in"
+        "${CMAKE_CURRENT_BINARY_DIR}/systemd/lxqt-session.service"
+        @ONLY
+    )
+    install(FILES
+        "${CMAKE_CURRENT_SOURCE_DIR}/systemd/lxqt-session.target"
+        "${CMAKE_CURRENT_BINARY_DIR}/systemd/lxqt-session.service"
+        DESTINATION "${SYSTEMD_USER_UNIT_DIR}"
+        COMPONENT Runtime
+    )
+endif()
