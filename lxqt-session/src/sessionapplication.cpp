@@ -111,11 +111,14 @@ bool SessionApplication::startup()
                     loadKeyboardSettings(settings);
                     QProcess::startDetached(QStringLiteral("lxqt-config-input"), QStringList(QStringLiteral("--load-touchpad")));
                 });
-        connect(dev_notifier, &UdevNotifier::deviceAdded, this, [this, dev_timer] (QString device)
+        auto const reload_input_settings = [this, dev_timer] (QString device)
                 {
-                    qCWarning(SESSION) << QStringLiteral("Session '%1', new input device '%2', keyboard, mouse and touchpad settings will be (optionally) reloaded...").arg(configName,device);
+                    qCWarning(SESSION) << QStringLiteral("Session '%1', new or changed input device '%2', keyboard, mouse and touchpad settings will be (optionally) reloaded...").arg(configName,device);
                     dev_timer->start();
-                });
+                };
+        connect(dev_notifier, &UdevNotifier::deviceAdded, this, reload_input_settings);
+        // Xorg re-adds the device with default settings also on "change" (e.g. "udevadm trigger -c change")
+        connect(dev_notifier, &UdevNotifier::deviceChanged, this, reload_input_settings);
 
         // Detect display connection:
         // Intel i915 doesn't updates display status properly. The command xrandr must be run to
