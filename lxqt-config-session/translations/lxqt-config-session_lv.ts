@@ -242,7 +242,7 @@
     <message>
         <location filename="../sessionconfigwindow.cpp" line="108"/>
         <source>Some settings will not take effect until the next log in.</source>
-        <translation>Daži iestatījumi stāsies spēkā tikai nākamajā pieteikšanās reizē.</translation>
+        <translation>Daži iestatījumi stāsies spēkā tikai nākamajā pierakstīšanās reizē.</translation>
     </message>
 </context>
 <context>

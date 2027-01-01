@@ -11,7 +11,7 @@
     <message>
         <location filename="../autostartedit.ui" line="20"/>
         <source>Name:</source>
-        <translation>Аты:</translation>
+        <translation>Атауы:</translation>
     </message>
     <message>
         <location filename="../autostartedit.ui" line="40"/>
@@ -21,7 +21,7 @@
     <message>
         <location filename="../autostartedit.ui" line="54"/>
         <source>Start only in X11</source>
-        <translation>Тек X11 ішінде бастау</translation>
+        <translation>Тек X11 ортасында іске қосу</translation>
     </message>
     <message>
         <location filename="../autostartedit.ui" line="30"/>
@@ -44,12 +44,12 @@
     <message>
         <location filename="../autostartmodel.cpp" line="193"/>
         <source>Global Autostart</source>
-        <translation>Глобалды автобастау</translation>
+        <translation>Глобалды автоматты іске қосу</translation>
     </message>
     <message>
         <location filename="../autostartmodel.cpp" line="195"/>
         <source>LXQt Autostart</source>
-        <translation>LXQt автобастау</translation>
+        <translation>LXQt автоматты іске қосу</translation>
     </message>
     <message>
         <location filename="../autostartmodel.cpp" line="213"/>
@@ -59,7 +59,7 @@
     <message>
         <location filename="../autostartmodel.cpp" line="215"/>
         <source>Overrides: %1</source>
-        <translation>Қайта анықтаулар: %1</translation>
+        <translation>Қайта анықталған жазбалар: %1</translation>
     </message>
 </context>
 <context>
@@ -82,7 +82,7 @@
     <message>
         <location filename="../autostartpage.ui" line="23"/>
         <source>Application Autostart</source>
-        <translation>Қолданбаның автобастауы</translation>
+        <translation>Қолданбаларды автоматты іске қосу</translation>
     </message>
     <message>
         <location filename="../autostartpage.cpp" line="140"/>
@@ -98,19 +98,19 @@
         <location filename="../autostartpage.cpp" line="140"/>
         <location filename="../autostartpage.cpp" line="175"/>
         <source>Please provide Name and Command</source>
-        <translation>Аты мен команданы енгізіңіз</translation>
+        <translation>Атау мен команданы енгізіңіз</translation>
     </message>
     <message>
         <location filename="../autostartpage.cpp" line="145"/>
         <location filename="../autostartpage.cpp" line="180"/>
         <source>Name should not start with dot or contain slash</source>
-        <translation>Аты нүктеден басталмауы немесе құрамында қиғаш сызық болмауы керек</translation>
+        <translation>Атау нүктеден басталмауы және онда қиғаш сызық болмауы керек</translation>
     </message>
     <message>
         <location filename="../autostartpage.cpp" line="156"/>
         <location filename="../autostartpage.cpp" line="197"/>
         <source>File &apos;%1&apos; already exists!</source>
-        <translation>&apos;%1&apos; файлы қазірдің өзінде бар!</translation>
+        <translation>«%1» файлы бұрыннан бар!</translation>
     </message>
 </context>
 <context>
@@ -128,7 +128,7 @@
     <message>
         <location filename="../basicsettings.ui" line="51"/>
         <source>Start</source>
-        <translation>Бастау</translation>
+        <translation>Іске қосу</translation>
     </message>
     <message>
         <location filename="../basicsettings.ui" line="58"/>
@@ -138,22 +138,22 @@
     <message>
         <location filename="../basicsettings.ui" line="81"/>
         <source>Leave Session</source>
-        <translation>Сессиядан шығу</translation>
+        <translation>Сеанстан шығу</translation>
     </message>
     <message>
         <location filename="../basicsettings.ui" line="87"/>
         <source>Ask for confirmation to leave session</source>
-        <translation>Сессиядан шығуды растауды сұрау</translation>
+        <translation>Сеанстан шығуды растауды сұрау</translation>
     </message>
     <message>
         <location filename="../basicsettings.ui" line="94"/>
         <source>Lock screen before suspending/hibernating</source>
-        <translation>Күту/гибернация режимдеріне өту алдында экранды бұғаттау</translation>
+        <translation>Ұйықтату/гибернациялау алдында экранды құлыптау</translation>
     </message>
     <message>
         <location filename="../basicsettings.ui" line="101"/>
         <source>Suspend/hibernate after lock delay:</source>
-        <translation>Бұғаттау кідірісінен кейін күту/гибернация режиміне өту:</translation>
+        <translation>Құлыптаған соң ұйықтату/гибернациялау кідірісі:</translation>
     </message>
     <message>
         <location filename="../basicsettings.ui" line="114"/>
@@ -194,7 +194,7 @@
     <message>
         <location filename="../modulemodel.cpp" line="87"/>
         <source>Running</source>
-        <translation>Орындалуда</translation>
+        <translation>Жұмыс істеп тұр</translation>
     </message>
 </context>
 <context>
@@ -202,7 +202,7 @@
     <message>
         <location filename="../sessionconfigwindow.cpp" line="46"/>
         <source>LXQt Session Settings</source>
-        <translation>LXQt сессия баптаулары</translation>
+        <translation>LXQt сеанс баптаулары</translation>
     </message>
     <message>
         <location filename="../sessionconfigwindow.cpp" line="49"/>
@@ -222,7 +222,7 @@
     <message>
         <location filename="../sessionconfigwindow.cpp" line="75"/>
         <source>Autostart</source>
-        <translation>Автоқосылу</translation>
+        <translation>Автоматты іске қосу</translation>
     </message>
     <message>
         <location filename="../sessionconfigwindow.cpp" line="62"/>
@@ -237,12 +237,12 @@
     <message>
         <location filename="../sessionconfigwindow.cpp" line="107"/>
         <source>Session Restart Required</source>
-        <translation>Сессияны қайта қосу талап етіледі</translation>
+        <translation>Сеансты қайта бастау керек</translation>
     </message>
     <message>
         <location filename="../sessionconfigwindow.cpp" line="108"/>
         <source>Some settings will not take effect until the next log in.</source>
-        <translation>Кейбір баптаулар жүйеге келесі рет кіргенде ғана іске асады.</translation>
+        <translation>Кейбір баптаулар жүйеге келесі рет кіргенде ғана қолданылады.</translation>
     </message>
 </context>
 <context>
@@ -255,17 +255,17 @@
     <message>
         <location filename="../userlocationspage.cpp" line="184"/>
         <source>LXQt Session Settings - User Directories</source>
-        <translation>LXQt сессия баптаулары - Пайдаланушы бумалары</translation>
+        <translation>LXQt сеанс баптаулары - Пайдаланушы бумалары</translation>
     </message>
     <message>
         <location filename="../userlocationspage.cpp" line="185"/>
         <source>An error occurred while applying the settings for the %1 location</source>
-        <translation>%1 орналасуы үшін баптауларды іске асыру кезінде қате орын алды</translation>
+        <translation>«%1» орнының баптауларын қолданғанда қате шықты</translation>
     </message>
     <message>
         <location filename="../userlocationspage.cpp" line="201"/>
         <source>Choose Location</source>
-        <translation>Орналасуды таңдау</translation>
+        <translation>Орынды таңдау</translation>
     </message>
 </context>
 <context>
@@ -288,7 +288,7 @@
     <message>
         <location filename="../userlocationspage.cpp" line="66"/>
         <source>Public Share</source>
-        <translation>Ортақ</translation>
+        <translation>Ортақ бума</translation>
     </message>
     <message>
         <location filename="../userlocationspage.cpp" line="67"/>
@@ -328,7 +328,7 @@
     <message>
         <location filename="../userlocationspage.cpp" line="76"/>
         <source>Default folder to publicly share your files</source>
-        <translation>Файлдарды ортақ бөлісуге арналған әдепкі бума</translation>
+        <translation>Файлдарды жалпыға қолжетімді етуге арналған әдепкі бума</translation>
     </message>
     <message>
         <location filename="../userlocationspage.cpp" line="77"/>
@@ -377,17 +377,17 @@
     <message>
         <location filename="../waylandsettings.ui" line="71"/>
         <source>Use &quot;loginctl lock-session&quot; on kwin_wayland</source>
-        <translation>kwin_wayland құралында &quot;loginctl lock-session&quot; пайдалану</translation>
+        <translation>kwin_wayland ортасында &quot;loginctl lock-session&quot; командасын қолдану</translation>
     </message>
     <message>
         <location filename="../waylandsettings.cpp" line="93"/>
         <source>Select a Wayland Compositor</source>
-        <translation>Wayland композиторын таңдаңыз</translation>
+        <translation>Wayland композиторын таңдау</translation>
     </message>
     <message>
         <location filename="../waylandsettings.cpp" line="98"/>
         <source>Select a Screenlocker for Wayland</source>
-        <translation>Wayland үшін экранды құлыптау құралын таңдаңыз</translation>
+        <translation>Wayland үшін экран құлыптау құралын таңдау</translation>
     </message>
 </context>
 <context>
@@ -400,7 +400,7 @@
     <message>
         <location filename="../x11settings.ui" line="29"/>
         <source>Window Manager</source>
-        <translation>Терезелер менеджері</translation>
+        <translation>Терезе басқарушысы</translation>
     </message>
     <message>
         <location filename="../x11settings.ui" line="48"/>
@@ -416,12 +416,12 @@
     <message>
         <location filename="../x11settings.ui" line="93"/>
         <source>Under Wayland, adjust scaling via compositor settings or kanshi instead.</source>
-        <translation>Wayland жүйесінде оның орнына масштабтауды композитор баптаулары немесе kanshi арқылы реттеңіз.</translation>
+        <translation>Wayland ортасында масштабты композитор баптауларынан немесе kanshi арқылы реттеңіз.</translation>
     </message>
     <message>
         <location filename="../x11settings.ui" line="96"/>
         <source>Global Screen Scaling</source>
-        <translation>Глобалды экранды масштабтау</translation>
+        <translation>Экран масштабын глобалды баптау</translation>
     </message>
     <message>
         <location filename="../x11settings.ui" line="108"/>
@@ -431,12 +431,12 @@
     <message>
         <location filename="../x11settings.cpp" line="124"/>
         <source>Select a window manager</source>
-        <translation>Терезелер менеджерін таңдау</translation>
+        <translation>Терезе басқарушысын таңдау</translation>
     </message>
     <message>
         <location filename="../x11settings.cpp" line="129"/>
         <source>Select a screenlocker</source>
-        <translation>Экранды бұғаттаушыны таңдау</translation>
+        <translation>Экран құлыптау құралын таңдау</translation>
     </message>
 </context>
 </TS>

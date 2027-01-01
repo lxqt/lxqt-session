@@ -11,7 +11,7 @@
     <message>
         <location filename="../src/lxqtmodman.cpp" line="348"/>
         <source>&lt;b&gt;%1&lt;/b&gt; crashed too many times. Its autorestart has been disabled until next login.</source>
-        <translation>&lt;b&gt;%1&lt;/b&gt; avarēja pārāk daudz reižu. Tā automātiskā pārstartēšana ir atspējota līdz nākamajai pieteikšanās reizei.</translation>
+        <translation>&lt;b&gt;%1&lt;/b&gt; avarēja pārāk daudz reižu. Tā automātiskā pārstartēšana ir atspējota līdz nākamajai pierakstīšanās reizei.</translation>
     </message>
 </context>
 <context>
